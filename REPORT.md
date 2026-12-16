@@ -13,3 +13,16 @@ Gəlir götürülən miqdarın kitabın qiymətinə vurulması ilə hesablanır.
 
 **Dənəvərlik:** Fakt cədvəlinin bir sətri = bir oxucunun bir filialda, müəyyən
 bir tarixdə bir kitabı götürməsi (miqdarı ilə birlikdə).
+## 3. Yükləmə
+
+Data Python və SQLAlchemy ilə (`load.py`) DuckDB-yə yüklənib. Bütün
+INSERT sorğuları parametrlidir. `dim_date` bir `INSERT ... SELECT` ilə
+`range` funksiyası vasitəsilə 2026-cı il üçün doldurulub.
+
+| Cədvəl | Sətir sayı |
+|---|---|
+| dim_date | 365 |
+| dim_branch | 3 |
+| dim_item | 300 |
+| dim_person | 800 |
+| fact_loan | 25 000 |
