@@ -38,3 +38,16 @@ Anti-join (`LEFT JOIN ... WHERE f.loan_key IS NULL`) 0 sətir qaytardı.
 Yoxlama: `COUNT(DISTINCT item_key)` fact_loan-da 300-dür, yəni bütün
 300 kitab ən azı bir dəfə götürülüb. Eyni nəticəni `NOT EXISTS` ilə də
 almaq olar.
+
+## 5e. SCD 1 və SCD 2 niyə fərqli rəqəm verir?
+
+Filial üzrə gəlir SCD 2 ilə hesablananda hər götürmə, götürmə tarixində
+oxucunun üzv olduğu filialın hesabına yazılır. SCD 1 ilə hesablananda isə
+oxucunun yalnız cari filialı götürülür, buna görə dəyişikliyə qədərki
+götürmələr də yeni filialın hesabına düşür. Ümumi gəlir eynidir (fərqlərin
+cəmi 0-dır), yalnız filiallar arasında bölgü dəyişir: Binəqədi +4362.57
+(1.00%), Nəsimi -4847.47 (-0.98%), Xətai +484.90 (0.12%).
+
+Maliyyə direktoru və tarixi hesabat üçün SCD 2 düzgündür, çünki gəlir həmin
+dövrdə həmin filialın idi. Filial müdiri üçün isə SCD 1 faydalıdır, çünki
+bu gün onun filialına aid oxucu bazasının ümumi gəlirini göstərir.
