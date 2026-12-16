@@ -70,3 +70,9 @@ axtarış funksiyasının iki variantını göstərir.
 Sətir birləşdirmədə giriş SQL kodunun bir hissəsinə çevrilir və `OR '1'='1'`
 filial süzgəcini ləğv edir, bütün 800 cari oxucu qayıdır. Parametrli
 sorğuda giriş yalnız dəyər kimi ötürülür, ona görə eyni giriş 0 sətir qaytarır.
+## 7. Maraqlı məsləhətlər
+
+- **`range` ilə `dim_date`:** DuckDB-nin `range(DATE ..., INTERVAL 1 DAY)`
+  funksiyası ilə 365 tarixi dövrsüz, bir `INSERT ... SELECT` ilə yaratdım.
+- **Mermaid `erDiagram`:** əl ilə çəkdiyim sxemi `schema.md`-də kodla da
+  yazdım, beləcə sxem Git-də versiyalanır və GitHub-da diaqram kimi görünür.
