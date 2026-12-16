@@ -51,3 +51,8 @@ cəmi 0-dır), yalnız filiallar arasında bölgü dəyişir: Binəqədi +4362.5
 Maliyyə direktoru və tarixi hesabat üçün SCD 2 düzgündür, çünki gəlir həmin
 dövrdə həmin filialın idi. Filial müdiri üçün isə SCD 1 faydalıdır, çünki
 bu gün onun filialına aid oxucu bazasının ümumi gəlirini göstərir.
+İndeksi olmayan dim_person.name sütununda `WHERE name = 'oxucu_21'`
+axtarışı: indeksdən əvvəl Sequential Scan, 0.0027s; indeksdən sonra
+Index Scan, 0.0031s. Plan dəyişdi, amma 844 sətirlik cədvəldə vaxt fərqi
+ölçü xətası daxilindədir (indeksli variant hətta bir qədər yavaş çıxdı).
+İndeksin faydası böyük cədvəllərdə və seçici süzgəcdə görünür.
