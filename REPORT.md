@@ -31,3 +31,10 @@ INSERT sorğuları parametrlidir. `dim_date` bir `INSERT ... SELECT` ilə
 Reytinq üçün RANK seçilib. Bərabərlik olduqda eyni yer verilir, amma
 növbəti nömrə atlanır, buna görə "top-3" siyahısı 3 kitaba yaxın qalır.
 DENSE_RANK isə bərabərlik çox olan aylarda siyahını uzadırdı.
+
+## 5d. Heç vaxt götürülməmiş kitablar
+
+Anti-join (`LEFT JOIN ... WHERE f.loan_key IS NULL`) 0 sətir qaytardı.
+Yoxlama: `COUNT(DISTINCT item_key)` fact_loan-da 300-dür, yəni bütün
+300 kitab ən azı bir dəfə götürülüb. Eyni nəticəni `NOT EXISTS` ilə də
+almaq olar.
