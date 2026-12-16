@@ -15,7 +15,7 @@ ranked AS (
            DENSE_RANK() OVER (PARTITION BY month ORDER BY total_qty DESC) AS drnk
     FROM item_month
 )
-SELECT month, item_id, title, total_qty, rnk, drnk
+SELECT month, item_id, title, total_qty, rnk
 FROM ranked
-WHERE drnk <= 3
+WHERE rnk <= 3
 ORDER BY month, rnk, item_id;
