@@ -56,3 +56,17 @@ axtarışı: indeksdən əvvəl Sequential Scan, 0.0027s; indeksdən sonra
 Index Scan, 0.0031s. Plan dəyişdi, amma 844 sətirlik cədvəldə vaxt fərqi
 ölçü xətası daxilindədir (indeksli variant hətta bir qədər yavaş çıxdı).
 İndeksin faydası böyük cədvəllərdə və seçici süzgəcdə görünür.
+
+## 6. SQL injection
+
+`injection_demo.py` yalnız lokal test bazasında (read_only) filial adı ilə
+axtarış funksiyasının iki variantını göstərir.
+
+| Giriş | Sətir birləşdirmə | Parametrli sorğu |
+|---|---|---|
+| `Xətai` | 248 | 248 |
+| `x' OR '1'='1` | 800 | 0 |
+
+Sətir birləşdirmədə giriş SQL kodunun bir hissəsinə çevrilir və `OR '1'='1'`
+filial süzgəcini ləğv edir, bütün 800 cari oxucu qayıdır. Parametrli
+sorğuda giriş yalnız dəyər kimi ötürülür, ona görə eyni giriş 0 sətir qaytarır.
